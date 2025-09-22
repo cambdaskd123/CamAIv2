@@ -1,0 +1,25 @@
+# Deta Space configuration
+# Docs: https://deta.space/docs/en/basics/spacefile
+
+v: 0
+
+# Name of your app as shown in Space
+name: CamAI
+
+# Entrypoint: use Uvicorn to serve FastAPI app (which mounts Gradio)
+# Deta Space automatically respects PORT env var
+micros:
+  - name: camai
+    src: .
+    engine: python3.11
+    primary: true
+    run: uvicorn main:app --host 0.0.0.0 --port ${PORT}
+    dotenv: .env
+    include:
+      - "*.py"
+      - requirements.txt
+      - .env
+      - storage/**
+      - Spacefile
+    permissions:
+      - internet
